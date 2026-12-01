@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Pod Scaling Monitor</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>☸ Pod Scaling Monitor</h1>
+      <p>Monitor Kubernetes Pod responses and scaling</p>
+    </header>
+
+    <main class="container">
+      <section class="status-card">
+        <h2>Application Status</h2>
+        <div id="status" class="status">Checking...</div>
+      </section>
+
+      <section class="pod-card">
+        <h2>Pod Information</h2>
+
+        <div class="info">
+          <span>Pod Name</span>
+          <strong id="podName">Loading...</strong>
+        </div>
+
+        <div class="info">
+          <span>Pod IP</span>
+          <strong id="podIP">Loading...</strong>
+        </div>
+
+        <div class="info">
+          <span>Application Version</span>
+          <strong id="version">Loading...</strong>
+        </div>
+
+        <div class="info">
+          <span>Requests Handled</span>
+          <strong id="requestCount">0</strong>
+        </div>
+
+        <div class="info">
+          <span>Last Response</span>
+          <strong id="timestamp">Loading...</strong>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button onclick="refreshPodInfo()">Refresh Pod Information</button>
+
+        <p>
+          Refresh or wait for automatic updates to observe which Pod responds.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>DevOps Practice Project | Jenkins + Docker + Kubernetes</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
