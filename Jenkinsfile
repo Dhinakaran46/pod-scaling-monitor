@@ -36,10 +36,11 @@ pipeline {
                 }
             }
         }
-    }
+        post{
+            always {
+                echo 'pipeline Execution completed'
+            }
+        }
+    } 
 }
-post{
-    always {
-        echo 'pipeline Execution completed'
-    }
-}
+
