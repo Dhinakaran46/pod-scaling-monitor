@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment{
-        DOCKER_IMAGE ='Dhinakaran46/pod-scaling-monitor'
+        DOCKER_IMAGE ='dhinakarandk/pod-scaling-monitor'
     }
 
     stages {
@@ -14,6 +14,11 @@ pipeline {
         stage('Install Dependencies'){
             steps{
                 bat 'npm install'
+            }
+        }
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t %DOCKER_IMAGE%:%BUILD_NUMBER% -t %DOCKER_IMAGE%:latest .'
             }
         }
         stage('push to Docker Hub'){
