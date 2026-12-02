@@ -4,6 +4,8 @@ const os = require("os");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(express.static("public"));
+
 let requestCount = 0;
 
 const podName = process.env.HOSTNAME || os.hostname();
